@@ -1,0 +1,123 @@
+👇
+
+🟢 Replit Prompt – Complete AI Career & Skills Advisor (MVP)
+
+Prompt:
+
+Build a complete, full-stack AI Career & Skills Advisor web app with FastAPI backend and Streamlit frontend, running together in Replit. The app should be visually polished, responsive, and user-friendly.
+
+🎯 Core Requirements
+
+Frontend: Streamlit
+
+Clean, professional UI with Tailwind-style layout (or Streamlit’s st.markdown + custom CSS for nice visuals).
+
+Pages: Home, Profile, Career Suggestions, Resume Builder, Interview Prep, Settings.
+
+Use icons, cards, and clear call-to-actions for good UX.
+
+Support Hindi/English toggle for text (for now, mock translation).
+
+Include a sidebar with navigation.
+
+Backend: FastAPI
+
+REST API with endpoints:
+
+POST /api/v1/profile → Create/Update user profile
+
+POST /api/v1/suggest-careers → Return 3 career paths, skill gaps, and 30/60/90-day roadmap
+
+POST /api/v1/resume/build → Generate a DOCX/PDF resume from profile data
+
+POST /api/v1/interview/qa → Generate 5–7 interview Q&As for selected career role
+
+Include OpenAPI/Swagger docs at /docs.
+
+Use a mock database (in-memory dictionary or SQLite) to store profiles and sessions.
+
+Intelligence Layer:
+
+Mock AI logic for now:
+
+Generate dummy but realistic career paths, skill gaps, and learning roadmap (hardcode or randomize from a list).
+
+Resume builder uses Jinja2 templates to render profile into a structured resume.
+
+Interview prep returns sample Q&A (hardcoded pool of Q&A per role).
+
+Structure code so that later real LLM/RAG calls can be plugged in easily.
+
+Visuals & UX:
+
+Use Streamlit’s st.columns, st.metric, st.progress, and st.success/info for engaging layouts.
+
+Show results in cards with icons (career path cards, skill gaps list, roadmap timeline).
+
+Resume page: preview resume text before downloading.
+
+Add buttons for Save Roadmap, Download Resume, and Regenerate Suggestions.
+
+Architecture:
+
+/backend folder → FastAPI app (main.py, routers/, models/, utils/)
+
+/frontend folder → Streamlit app (Home.py, Profile.py, Careers.py, Resume.py, Interview.py, Settings.py)
+
+Use requests from Streamlit to talk to FastAPI backend.
+
+docker-compose.yml to run both services together.
+
+Extra:
+
+Store session history in SQLite (or in a Python dict if simpler).
+
+Allow user to give thumbs-up/down feedback after receiving suggestions.
+
+Show session history in “Settings” page.
+
+🛠 Tech Stack
+
+Frontend: Streamlit + custom CSS for nice visuals
+
+Backend: FastAPI, Jinja2 (resume), SQLite (storage)
+
+Docs: OpenAPI built-in with FastAPI
+
+Deployment: Single Replit project, use Uvicorn for backend, run both apps with docker-compose or Replit Nix shell
+
+🖌 UX & Styling
+
+Add a professional header with logo & title (“AI Career Companion”).
+
+Use subtle colors (blue/green theme) and card-based layout.
+
+Add animations for career roadmap (expand/collapse or progress bars).
+
+Mobile responsive layout.
+
+📂 Expected Project Structure
+
+\nrepo/\n backend/\n main.py\n routers/\n profiles.py\n careers.py\n resume.py\n interview.py\n models/\n schemas.py\n utils/\n resume_template.docx\n frontend/\n Home.py\n Profile.py\n Careers.py\n Resume.py\n Interview.py\n Settings.py\n docker-compose.yml\n requirements.txt\n README.md\n\n\n> ### 🚀 Final Output Expectation
+
+Running docker-compose up should launch:
+
+FastAPI backend at http://localhost:8000
+
+Streamlit frontend at http://localhost:8501
+
+User can:
+
+Fill profile (skills, education, location).
+
+Get 3 career suggestions with gaps & roadmap.
+
+Build and download a resume.
+
+Generate interview Q&A.
+
+Toggle language (mock Hindi for now).
+
+Good looking, easy-to-use UI.
+
+Code well-structured, commented, and ready for LLM integration later.
